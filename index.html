@@ -120,6 +120,7 @@
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-glass);
             z-index: 1000;
+            transition: all 0.3s ease;
         }
 
         .logo {
@@ -166,6 +167,12 @@
             background: rgba(0, 242, 254, 0.08);
         }
 
+        .nav-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
         .btn {
             padding: 10px 22px;
             border-radius: 25px;
@@ -176,6 +183,7 @@
             transition: all 0.3s ease;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
@@ -248,6 +256,12 @@
             margin-bottom: 30px;
         }
 
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
         #hero-3d-box {
             width: 100%;
             height: 320px;
@@ -305,6 +319,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            overflow-y: auto;
         }
 
         .modal-card {
@@ -316,6 +331,8 @@
             max-width: 500px;
             box-shadow: 0 20px 50px rgba(0, 242, 254, 0.2);
             animation: zoomIn 0.3s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         @keyframes zoomIn {
@@ -377,6 +394,11 @@
         .float-phone { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); color: #000; }
         .float-wa { background: var(--whatsapp-green); }
 
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         .admin-table {
             width: 100%;
             border-collapse: collapse;
@@ -384,6 +406,7 @@
             border-radius: 12px;
             overflow: hidden;
             margin-top: 20px;
+            min-width: 500px;
         }
 
         .admin-table th, .admin-table td {
@@ -403,6 +426,100 @@
             color: var(--text-muted);
             font-size: 0.85rem;
             margin-top: auto;
+        }
+
+        /* =========================================================
+           RESPONSIVE MEDIA QUERIES
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .hero-heading {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 5%;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-controls {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .page-view {
+                padding: 180px 5% 60px;
+            }
+
+            .hero-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+
+            .hero-heading {
+                font-size: 2.3rem;
+            }
+
+            .hero-p {
+                font-size: 0.98rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            #toast-container {
+                left: 15px;
+                right: 15px;
+                top: 190px;
+            }
+
+            .toast {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .floating-stack {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .float-icon {
+                width: 46px;
+                height: 46px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-heading {
+                font-size: 1.8rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .modal-card {
+                padding: 20px 15px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -434,7 +551,7 @@
             <li><span class="nav-item" id="nav-page-contact" onclick="switchPage('page-contact')">Contact</span></li>
         </ul>
 
-        <div style="display:flex; gap:12px; align-items:center;">
+        <div class="nav-controls">
             <select class="form-group" id="currSelector" onchange="renderCatalog()" style="margin:0; padding:6px 10px; width:auto; font-size:0.8rem;">
                 <option value="PKR">PKR (Rs)</option>
                 <option value="USD">USD ($)</option>
@@ -449,7 +566,7 @@
             <div>
                 <h1 class="hero-heading">Handcrafted <span>3D Clay Toys</span> & Mirror Decor</h1>
                 <p class="hero-p">Welcome to Ibrahims Creations (Ibrahims Collections). We design handcrafted 3D artificial clay figures, personalized anime sculptures, and luxury aesthetic mirror wall art.</p>
-                <div style="display:flex; gap:15px;">
+                <div class="hero-actions">
                     <button class="btn btn-primary" onclick="switchPage('page-studio')"><i class="fa-solid fa-wand-magic-sparkles"></i> Custom Order Studio</button>
                     <button class="btn btn-outline" onclick="switchPage('page-catalog')">Explore Catalog</button>
                 </div>
@@ -603,7 +720,7 @@
     </div>
 
     <!-- 4. ADMIN PANEL OVERLAY -->
-    <div id="admin-panel" class="modal-overlay" style="align-items:flex-start; padding-top:60px; overflow-y:auto;">
+    <div id="admin-panel" class="modal-overlay" style="align-items:flex-start; padding-top:60px;">
         <div class="modal-card" style="max-width:900px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
                 <h2><i class="fa-solid fa-shield-halved"></i> Admin Control Panel</h2>
@@ -623,18 +740,20 @@
 
             <!-- Manage Existing Products Table -->
             <h4>Manage Existing Catalog Items</h4>
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Price (PKR)</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody id="admin-product-tbody">
-                    <!-- Dynamic Product Rows -->
-                </tbody>
-            </table>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Price (PKR)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-tbody">
+                        <!-- Dynamic Product Rows -->
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 
@@ -702,7 +821,7 @@
                     <div class="card-item">
                         <img src="${p.img}" class="card-img" alt="${p.title}">
                         <h3>${p.title}</h3>
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px; flex-wrap:wrap; gap:10px;">
                             <span class="card-price">${priceText}</span>
                             <button class="btn btn-primary" onclick="openOrderModal('${encodeURIComponent(p.title)}', ${p.price})"><i class="fa-solid fa-bag-shopping"></i> Order Now</button>
                         </div>
@@ -877,6 +996,12 @@
             hRen.render(hScene, hCam);
         }
         animateHero();
+
+        window.addEventListener('resize', () => {
+            hCam.aspect = hDom.clientWidth / hDom.clientHeight;
+            hCam.updateProjectionMatrix();
+            hRen.setSize(hDom.clientWidth, hDom.clientHeight);
+        });
 
         renderCatalog();
     </script>
