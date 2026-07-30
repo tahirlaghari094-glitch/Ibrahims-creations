@@ -78,7 +78,7 @@
             position: fixed;
             top: 90px;
             right: 25px;
-            z-index: 3000;
+            z-index: 4000;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -322,6 +322,11 @@
             overflow-y: auto;
         }
 
+        /* Edit and Order Modal should appear OVER Admin Panel */
+        #admin-edit-modal, #order-modal, #admin-pass-modal {
+            z-index: 3500;
+        }
+
         .modal-card {
             background: var(--bg-card);
             border: 1px solid var(--border-glow);
@@ -365,7 +370,6 @@
             border-color: var(--accent-cyan);
         }
 
-        /* Custom style for file input */
         input[type="file"] {
             padding: 8px;
             cursor: pointer;
@@ -434,98 +438,32 @@
             margin-top: auto;
         }
 
-        /* =========================================================
-           RESPONSIVE MEDIA QUERIES
-           ========================================================= */
+        /* RESPONSIVE MEDIA QUERIES */
         @media (max-width: 1024px) {
-            .hero-heading {
-                font-size: 3rem;
-            }
+            .hero-heading { font-size: 3rem; }
         }
 
         @media (max-width: 768px) {
-            nav {
-                padding: 12px 5%;
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .nav-links {
-                gap: 10px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .nav-controls {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .page-view {
-                padding: 180px 5% 60px;
-            }
-
-            .hero-layout {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                text-align: center;
-            }
-
-            .hero-heading {
-                font-size: 2.3rem;
-            }
-
-            .hero-p {
-                font-size: 0.98rem;
-            }
-
-            .hero-actions {
-                justify-content: center;
-            }
-
-            #toast-container {
-                left: 15px;
-                right: 15px;
-                top: 190px;
-            }
-
-            .toast {
-                min-width: auto;
-                width: 100%;
-            }
-
-            .floating-stack {
-                bottom: 15px;
-                right: 15px;
-            }
-
-            .float-icon {
-                width: 46px;
-                height: 46px;
-                font-size: 1.2rem;
-            }
+            nav { padding: 12px 5%; flex-direction: column; gap: 12px; }
+            .nav-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+            .nav-controls { width: 100%; justify-content: center; }
+            .page-view { padding: 180px 5% 60px; }
+            .hero-layout { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+            .hero-heading { font-size: 2.3rem; }
+            .hero-p { font-size: 0.98rem; }
+            .hero-actions { justify-content: center; }
+            #toast-container { left: 15px; right: 15px; top: 190px; }
+            .toast { min-width: auto; width: 100%; }
+            .floating-stack { bottom: 15px; right: 15px; }
+            .float-icon { width: 46px; height: 46px; font-size: 1.2rem; }
         }
 
         @media (max-width: 480px) {
-            .hero-heading {
-                font-size: 1.8rem;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-            }
-
-            .hero-actions .btn {
-                width: 100%;
-            }
-
-            .modal-card {
-                padding: 20px 15px;
-            }
-
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
+            .hero-heading { font-size: 1.8rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+            .modal-card { padding: 20px 15px; }
+            .grid-3 { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -566,7 +504,7 @@
         </div>
     </nav>
 
-    <!-- ================= PAGE 1: HOME ONLY ================= -->
+    <!-- PAGE 1: HOME ONLY -->
     <div id="page-home" class="page-view active">
         <div class="hero-layout">
             <div>
@@ -583,7 +521,7 @@
         </div>
     </div>
 
-    <!-- ================= PAGE 2: CATALOG ONLY ================= -->
+    <!-- PAGE 2: CATALOG ONLY -->
     <div id="page-catalog" class="page-view">
         <h2 style="font-size:2.2rem; margin-bottom:10px;">Artisan Catalog</h2>
         <p style="color:var(--text-muted); margin-bottom:30px;">Select an item below to order with your complete address details.</p>
@@ -593,7 +531,7 @@
         </div>
     </div>
 
-    <!-- ================= PAGE 3: CUSTOM STUDIO ONLY ================= -->
+    <!-- PAGE 3: CUSTOM STUDIO ONLY -->
     <div id="page-studio" class="page-view">
         <div style="max-width:700px; margin:0 auto;" class="card-item">
             <h2 style="margin-bottom:10px;"><i class="fa-solid fa-palette"></i> Custom Demand Studio</h2>
@@ -629,7 +567,7 @@
         </div>
     </div>
 
-    <!-- ================= PAGE 4: CONTACT ONLY ================= -->
+    <!-- PAGE 4: CONTACT ONLY -->
     <div id="page-contact" class="page-view">
         <h2 style="font-size:2.2rem; margin-bottom:20px;">Contact & Studio Details</h2>
         <div class="grid-3">
@@ -770,7 +708,6 @@
 
     <!-- JAVASCRIPT: LOGIC ENGINE -->
     <script>
-        // INITIAL PRODUCT DATA
         const defaultProducts = [
             { id: 101, title: "Custom Clay Anime Figurine", price: 3500, img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=500&q=80" },
             { id: 102, title: "Aesthetic Wave Mirror Decor", price: 6500, img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=500&q=80" },
@@ -788,7 +725,6 @@
             renderAdminTable();
         }
 
-        // TOAST NOTIFICATIONS
         function showToast(message, icon = "fa-check-circle") {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -802,7 +738,6 @@
             }, 3000);
         }
 
-        // PAGE ROUTING
         function switchPage(pageId) {
             document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -814,7 +749,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // RENDER CATALOG
         function renderCatalog() {
             const container = document.getElementById('catalog-container');
             const products = getProducts();
@@ -837,7 +771,6 @@
             });
         }
 
-        // OFFICIAL CENTERED PASSWORD MODAL LOGIC (Password: Ibrahim 123)
         function openAdminPassModal() {
             document.getElementById('adminPassInput').value = '';
             document.getElementById('admin-pass-modal').style.display = 'flex';
@@ -864,7 +797,6 @@
             document.getElementById('admin-panel').style.display = 'none';
         }
 
-        // ORDER MODAL & CHECKOUT
         function openOrderModal(title, price) {
             const decodedTitle = decodeURIComponent(title);
             document.getElementById('modalProductTitle').value = decodedTitle;
@@ -892,7 +824,6 @@
             window.open(`https://wa.me/923279735050?text=${msg}`, '_blank');
         }
 
-        // CUSTOM STUDIO ORDER
         function submitCustomOrder(e) {
             e.preventDefault();
             const name = document.getElementById('custName').value;
@@ -907,7 +838,6 @@
             window.open(`https://wa.me/923279735050?text=${msg}`, '_blank');
         }
 
-        // ADMIN CRUD OPERATIONS WITH GALLERY FILE UPLOAD
         function renderAdminTable() {
             const products = getProducts();
             const tbody = document.getElementById('admin-product-tbody');
@@ -973,7 +903,7 @@
                 document.getElementById('editPId').value = p.id;
                 document.getElementById('editPTitle').value = p.title;
                 document.getElementById('editPPrice').value = p.price;
-                document.getElementById('editPFile').value = ""; // reset file input
+                document.getElementById('editPFile').value = "";
                 document.getElementById('admin-edit-modal').style.display = 'flex';
             }
         }
@@ -996,7 +926,6 @@
                 p.title = title;
                 p.price = price;
 
-                // Check if a new file was uploaded from gallery
                 if (fileInput.files && fileInput.files[0]) {
                     const reader = new FileReader();
                     reader.onload = function(evt) {
