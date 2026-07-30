@@ -365,6 +365,12 @@
             border-color: var(--accent-cyan);
         }
 
+        /* Custom style for file input */
+        input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+
         /* FLOATING ACTION STACK */
         .floating-stack {
             position: fixed;
@@ -711,8 +717,9 @@
                     <input type="number" id="editPPrice" required>
                 </div>
                 <div class="form-group">
-                    <label>Image URL</label>
-                    <input type="url" id="editPImg" required>
+                    <label>Change Product Image (Gallery)</label>
+                    <input type="file" id="editPFile" accept="image/*">
+                    <small style="color:var(--text-muted); font-size:0.75rem;">Leave empty if you don't want to change the image.</small>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Save Changes</button>
             </form>
@@ -730,10 +737,10 @@
             <!-- Add Product Box -->
             <div style="background:rgba(0,0,0,0.4); padding:20px; border-radius:12px; margin-bottom:30px; border:1px solid var(--border-glass);">
                 <h4 style="margin-bottom:15px;"><i class="fa-solid fa-plus"></i> Add New Item to Catalog</h4>
-                <form onsubmit="adminAddProduct(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+                <form onsubmit="adminAddProduct(event)" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px; align-items:center;">
                     <input type="text" id="addPTitle" placeholder="Item Name" required style="padding:8px; background:#000; color:#fff; border:1px solid #333; border-radius:6px;">
                     <input type="number" id="addPPrice" placeholder="Price (PKR)" required style="padding:8px; background:#000; color:#fff; border:1px solid #333; border-radius:6px;">
-                    <input type="url" id="addPImg" placeholder="Image URL" required style="padding:8px; background:#000; color:#fff; border:1px solid #333; border-radius:6px;">
+                    <input type="file" id="addPFile" accept="image/*" required style="padding:5px; background:#000; color:#fff; border:1px solid #333; border-radius:6px;">
                     <button type="submit" class="btn btn-primary" style="padding:8px 12px;"><i class="fa-solid fa-plus"></i> Add Item</button>
                 </form>
             </div>
@@ -900,7 +907,7 @@
             window.open(`https://wa.me/923279735050?text=${msg}`, '_blank');
         }
 
-        // ADMIN CRUD OPERATIONS
+        // ADMIN CRUD OPERATIONS WITH GALLERY FILE UPLOAD
         function renderAdminTable() {
             const products = getProducts();
             const tbody = document.getElementById('admin-product-tbody');
@@ -922,18 +929,32 @@
 
         function adminAddProduct(e) {
             e.preventDefault();
-            const prods = getProducts();
-            const newProd = {
-                id: Date.now(),
-                title: document.getElementById('addPTitle').value,
-                price: parseFloat(document.getElementById('addPPrice').value),
-                img: document.getElementById('addPImg').value
-            };
+            const title = document.getElementById('addPTitle').value;
+            const price = parseFloat(document.getElementById('addPPrice').value);
+            const fileInput = document.getElementById('addPFile');
 
-            prods.push(newProd);
-            saveProducts(prods);
-            showToast("New Item Added Successfully!");
-            e.target.reset();
+            if (!fileInput.files || !fileInput.files[0]) {
+                showToast("Please select an image!", "fa-triangle-exclamation");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                const imgDataUrl = evt.target.result;
+                const prods = getProducts();
+                const newProd = {
+                    id: Date.now(),
+                    title: title,
+                    price: price,
+                    img: imgDataUrl
+                };
+
+                prods.push(newProd);
+                saveProducts(prods);
+                showToast("New Item Added Successfully!");
+                e.target.reset();
+            };
+            reader.readAsDataURL(fileInput.files[0]);
         }
 
         function adminDeleteProduct(id) {
@@ -952,7 +973,7 @@
                 document.getElementById('editPId').value = p.id;
                 document.getElementById('editPTitle').value = p.title;
                 document.getElementById('editPPrice').value = p.price;
-                document.getElementById('editPImg').value = p.img;
+                document.getElementById('editPFile').value = ""; // reset file input
                 document.getElementById('admin-edit-modal').style.display = 'flex';
             }
         }
@@ -964,16 +985,32 @@
         function saveProductEdit(e) {
             e.preventDefault();
             const id = parseInt(document.getElementById('editPId').value);
+            const title = document.getElementById('editPTitle').value;
+            const price = parseFloat(document.getElementById('editPPrice').value);
+            const fileInput = document.getElementById('editPFile');
+
             const prods = getProducts();
             const p = prods.find(item => item.id === id);
 
             if(p) {
-                p.title = document.getElementById('editPTitle').value;
-                p.price = parseFloat(document.getElementById('editPPrice').value);
-                p.img = document.getElementById('editPImg').value;
-                saveProducts(prods);
-                closeAdminEditModal();
-                showToast("Product Updated Successfully!");
+                p.title = title;
+                p.price = price;
+
+                // Check if a new file was uploaded from gallery
+                if (fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        p.img = evt.target.result;
+                        saveProducts(prods);
+                        closeAdminEditModal();
+                        showToast("Product Updated Successfully!");
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    saveProducts(prods);
+                    closeAdminEditModal();
+                    showToast("Product Updated Successfully!");
+                }
             }
         }
 
