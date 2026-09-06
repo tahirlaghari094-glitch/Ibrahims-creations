@@ -322,7 +322,6 @@
             overflow-y: auto;
         }
 
-        /* Edit and Order Modal should appear OVER Admin Panel */
         #admin-edit-modal, #order-modal, #admin-pass-modal {
             z-index: 3500;
         }
@@ -705,6 +704,25 @@
     <footer>
         <p>&copy; 2026 Ibrahims Creations (Ibrahims Collections). Official Custom Toy & Mirror Studio. Contact: 03279735050</p>
     </footer>
+
+    <!-- FIREBASE INTEGRATION SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUHX2QecQML9cGGl0EDCBj8P7qyOh5cLM",
+            authDomain: "geo-motors-365days-3938c.firebaseapp.com",
+            databaseURL: "https://geo-motors-365days-3938c-default-rtdb.firebaseio.com",
+            projectId: "geo-motors-365days-3938c",
+            storageBucket: "geo-motors-365days-3938c.firebasestorage.app",
+            messagingSenderId: "468398968574",
+            appId: "1:468398968574:web:19434d603c8043b98f9faf"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        console.log("Firebase Connected Successfully:", app.name);
+    </script>
 
     <!-- JAVASCRIPT: LOGIC ENGINE -->
     <script>
